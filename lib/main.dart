@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:mente+/src/core/routes/app_router.dart';
-import 'package:mente+/src/core/theme/app_theme.dart';
+import 'src/core/routes/app_router.dart';
+import 'src/core/theme/app_theme.dart';
 
 void main() {
   runApp(const MyApp());

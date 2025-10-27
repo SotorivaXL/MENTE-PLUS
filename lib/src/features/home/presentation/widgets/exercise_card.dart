@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:mente_plus/src/features/home/presentation/widgets/exercise_detail_screen.dart';
 
 class ExerciseCard extends StatelessWidget {
   final String title;
@@ -18,7 +19,12 @@ class ExerciseCard extends StatelessWidget {
         subtitle: Text('Duração: $duration'),
         trailing: const Icon(Icons.play_circle_outline),
         onTap: () {
-          // TODO: Navegar para a tela de detalhes do exercício
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => ExerciseDetailScreen(title: title, duration: duration),
+            ),
+          );
         },
       ),
     );
