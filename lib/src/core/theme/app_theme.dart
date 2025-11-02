@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import '../constants/app_colors.dart';
+import 'package:myapp/src/core/constants/app_colors.dart';
 
 class AppTheme {
   static ThemeData get lightTheme {
@@ -27,15 +27,12 @@ class AppTheme {
       appBarTheme: AppBarTheme(
         centerTitle: true,
         titleTextStyle: GoogleFonts.sora(fontSize: 22, fontWeight: FontWeight.w600, color: Colors.white),
-        flexibleSpace: Container(
-          decoration: const BoxDecoration(
-            gradient: LinearGradient(
-              colors: [brandStart, brandEnd],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-            ),
-          ),
-        ),
+        // AppBarTheme does not support `flexibleSpace`. To use a gradient AppBar,
+        // set `flexibleSpace` directly on individual `AppBar` widgets where needed.
+        // Here we set a simple solid background to keep the global theme valid.
+        backgroundColor: brandStart,
+        foregroundColor: Colors.white,
+        elevation: 0,
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(

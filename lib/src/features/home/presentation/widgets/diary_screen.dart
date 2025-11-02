@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:mente_plus/src/features/home/presentation/widgets/diary_entry_card.dart';
+import 'diary_entry_card.dart';
 
 class DiaryScreen extends StatelessWidget {
   const DiaryScreen({super.key});

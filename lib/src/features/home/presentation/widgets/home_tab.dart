@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:myapp/src/features/home/presentation/widgets/chat_summary_card.dart';
 
 class HomeTab extends StatelessWidget {
-  final Function(int) onNavigate; // Callback para navegar
-
+  final ValueChanged<int> onNavigate;
   const HomeTab({super.key, required this.onNavigate});
 
   @override
@@ -12,7 +12,7 @@ class HomeTab extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(16.0),
       children: [
-        Text('Olá, Usuário!', style: theme.textTheme.headlineMedium), // TODO: Personalizar nome
+        Text('Olá, Usuário!', style: theme.textTheme.headlineMedium),
         const SizedBox(height: 8),
         Text('Como você está se sentindo hoje?', style: theme.textTheme.bodyMedium),
         const SizedBox(height: 24),
@@ -26,37 +26,8 @@ class HomeTab extends StatelessWidget {
   }
 
   Widget _buildMoodCard(BuildContext context) {
-    // TODO: Implementar cartão de humor dinâmico
-    return Card(
-      elevation: 4,
-      child: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-          children: [
-            Text('Seu resumo de hoje', style: Theme.of(context).textTheme.titleMedium),
-            const SizedBox(height: 16),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: [
-                _buildMoodIcon(Icons.sentiment_very_satisfied, 'Feliz'),
-                _buildMoodIcon(Icons.sentiment_satisfied, 'Normal'),
-                _buildMoodIcon(Icons.sentiment_dissatisfied, 'Triste'),
-              ],
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildMoodIcon(IconData icon, String label) {
-    return Column(
-      children: [
-        Icon(icon, size: 40, color: Colors.amber),
-        const SizedBox(height: 8),
-        Text(label),
-      ],
-    );
+    // Substituído por um widget de conversa com IA (mock local)
+    return ChatSummaryCard(onNavigateToExercises: () => onNavigate(3));
   }
 
   Widget _buildQuickAccessGrid(BuildContext context) {

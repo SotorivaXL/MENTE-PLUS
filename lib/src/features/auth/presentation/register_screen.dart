@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:mente_plus/src/core/constants/app_colors.dart';
-import 'package:mente_plus/src/core/widgets/auth_header.dart';
+import 'package:myapp/src/core/constants/app_colors.dart';
+import 'package:myapp/src/core/widgets/auth_header.dart';
 
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});

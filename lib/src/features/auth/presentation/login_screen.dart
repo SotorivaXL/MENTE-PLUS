@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:mente_plus/src/core/constants/app_colors.dart';
-import 'package:mente_plus/src/core/widgets/auth_header.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -30,7 +28,34 @@ class _LoginScreenState extends State<LoginScreen> {
       body: SingleChildScrollView(
         child: Column(
           children: [
-            const AuthHeader(title: 'Bem-vindo de volta!', subtitle: 'Faça login para continuar'),
+            // Inline header (substitui AuthHeader) para evitar problemas de import
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.symmetric(vertical: 48, horizontal: 24),
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [Theme.of(context).colorScheme.primary, Theme.of(context).colorScheme.secondary],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                ),
+                borderRadius: const BorderRadius.only(
+                  bottomLeft: Radius.circular(30),
+                  bottomRight: Radius.circular(30),
+                ),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('Bem-vindo de volta!', style: Theme.of(context).textTheme.displayLarge?.copyWith(color: Colors.white)),
+                  const SizedBox(height: 8),
+                  Text('Faça login para continuar', style: Theme.of(context).textTheme.titleMedium?.copyWith(color: Colors.white70)),
+                ],
+              ),
+            ),
+            const SizedBox(height: 16),
+            Center(
+              child: Image.asset('assets/logo/LOGO MENTE+.png', height: 80, fit: BoxFit.contain),
+            ),
             Padding(
               padding: const EdgeInsets.all(24.0),
               child: Form(
@@ -65,7 +90,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       onPressed: () => context.go('/register'),
                       child: Text(
                         'Não tem uma conta? Cadastre-se',
-                        style: theme.textTheme.bodyMedium?.copyWith(color: brandStart),
+                        style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.secondary),
                       ),
                     ),
                   ],

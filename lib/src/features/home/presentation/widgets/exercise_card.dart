@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:mente_plus/src/features/home/presentation/widgets/exercise_detail_screen.dart';
+import 'exercise_detail_screen.dart';
 
 class ExerciseCard extends StatelessWidget {
   final String title;

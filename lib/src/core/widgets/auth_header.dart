@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:mente_plus/src/core/constants/app_colors.dart';
+import 'package:myapp/src/core/constants/app_colors.dart';
 
 class AuthHeader extends StatelessWidget {
   final String title;
